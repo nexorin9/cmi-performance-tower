@@ -1,0 +1,39 @@
+# 科间绩效横向比较塔 - 配置文件示例
+# 复制此文件为 config.yaml 并填入实际参数
+
+# 医院名称
+hospital_name: "XX医院"
+
+# 数据目录
+data_dir: "./data"
+
+# 输出目录
+output_dir: "./output"
+
+# 是否启用 CMI 校准
+cmi_adjustment_enabled: true
+
+# 异常检测阈值
+anomaly_thresholds:
+  cmi_std_dev: 2.0        # CMI 异常检测的标准差倍数
+  los_change: 0.2         # 住院日变化阈值（20%）
+  drug_ratio_change: 0.15 # 药占比变化阈值（15%）
+  low_volume_threshold: 30 # 病例数过少阈值
+
+# 科室类型映射（用于同类型科室对比）
+dept_type_mapping:
+  内科:
+    - "心内科"
+    - "呼吸科"
+    - "消化科"
+    - "神经内科"
+  外科:
+    - "骨科"
+    - "普外科"
+    - "泌尿外科"
+  ICU:
+    - "ICU"
+  急诊:
+    - "急诊内科"
+  妇产科:
+    - "妇产科"

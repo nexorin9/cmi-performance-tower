@@ -1,0 +1,43 @@
+[project]
+name = "cmi-performance-tower"
+version = "0.1.0"
+description = "基于CMI（病例组合指数）校准的科室绩效横向比较系统"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "pandas>=2.0.0",
+    "openpyxl>=3.1.0",
+    "matplotlib>=3.7.0",
+    "plotly>=5.14.0",
+    "jinja2>=3.1.0",
+    "click>=8.1.0",
+    "typer>=0.9.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+cmi = "src.cli:app"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "DTZ", "T10", "ICN", "PIE", "PT", "Q", "RET", "SIM", "TCH", "ARG", "PTH", "ERA", "PL", "TRY", "RUF"]
+ignore = ["E501", "TRY003", "RUF002", "RUF003", "PLR0913", "ARG002", "PLR2004", "RUF001", "A002", "SIM108", "PTH123", "F841", "RET504", "DTZ005", "TRY300", "ICN001", "B007", "C408", "PLR2004", "ARG001", "PLR0915"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
